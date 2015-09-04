@@ -98,6 +98,6 @@ _**Note**: Use of feature branches, naming schemes, and any other version contro
 
 [generator-web-starter]: https://github.com/forumone/generator-web-starter
 [Yeoman]: http://yeoman.io
-[generator-installation]: https://github.com/forumone/generator-web-starter
+[generator-installation]: https://github.com/forumone/generator-web-starter/blob/master/README.md
 [web-starter]: https://github.com/forumone/web-starter
-[web-starter-customization]: https://github.com/forumone/web-starter
+[web-starter-customization]: https://forumone.github.io/web-starter/localdev/
