@@ -1,3 +1,4 @@
+# About Grunt
 There are often a number of items in a project that need to get converted from one form to another. This includes things like:
 * Compiling SASS to CSS
 * Compiling TypeScript to Javascript
@@ -6,3 +7,32 @@ There are often a number of items in a project that need to get converted from o
 * etc.
 
 For processes like this the Web Starter Kit uses [Grunt](http://gruntjs.com). Grunt is a build tool that uses a declarative syntax to define and configure tasks. Each task has a specific set of configuration and inputs and performs a specific action.
+
+# Folder structure
+The Grunt tasks are arranged in the ```tasks``` directory. Inside there are two sub-directories, ```config``` which is used to provide configuration for NPM loaded tasks and ```register``` which provides new compound tasks. For example, one typical task to be run would be ```grunt build``` to execute a full build of the project. So there is a ```build.js``` file in ```tasks/register```. Inside that file is:
+
+```
+module.exports = function (grunt) {
+	grunt.registerTask('build', [
+		'buildStyles',
+		'buildPatternlab'
+	]);
+};
+```
+
+So ```grunt build``` runs the tasks for ```buildStyles``` and then ```buildPatternlab``` -- both of which you'll find inside ```tasks/register```. Looking at ```buildStyles.js``` we have:
+
+```
+module.exports = function (grunt) {
+  // Test the build mode to use by checking the --prod CLI flag
+  var environment = (grunt.option('prod') || grunt.option('production')) ? 'stage' : 'dev';
+
+  grunt.registerTask('buildStyles', [
+    'compass:' + environment
+  ]);
+};
+```
+
+This task then triggers the compass build tasks defined by the ```grunt-contrib-compass``` NPM module.
+
+Note that the file ```tasks/register/default.js``` contains the set of tasks to be run when no other tasks are defined. So in general running ```grunt``` will trigger the build and then any watches that have been defined in ```tasks/config/watch.js```.
