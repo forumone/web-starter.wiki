@@ -17,11 +17,11 @@ Alternatively, a project initially created via a clone of this [Web Starter repo
 3. Run the generator
 
   ```
-  yo generator:web-app
+  yo web-starter
   ```
 
 4. Answer prompts to influence the generated configuration.
-    - Choosing 'Basic' vs 'Advanced' will determine the depth of questions you are prompted for.
+    - You will select which plugins, platforms, options, etc. you want to include configuration for.
 
 Once you've answered all of the prompts, the generator will clone the branch of [web-starter][] you selected and proceed to customize various templates based on your selections. The final product of the generated project will then be copied into place within your working directory.
 
