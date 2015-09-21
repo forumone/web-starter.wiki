@@ -39,6 +39,7 @@ Note that the file ```tasks/register/default.js``` contains the set of tasks to 
 
 # Extending build process
 Depending on the project there may be a need to add additional steps to the build process. This can be accomplished in 3 steps:
+
 1. Add the NPM module -- this can generally be accomplished by running ```npm install [module] --save-dev``` which will install the module and add it as a dependency in the ```package.json``` file
 2. Configure the Grunt plugin -- create a new file in ```tasks/config``` for that new module; each file should provide a ```module.exports``` that takes the ```grunt``` object and merges in configuration appropriate for that plugin as well as loading the NPM module; see https://github.com/forumone/web-starter/blob/1.1.x/tasks/config/shell.js for example
 3. Add the task to the build process -- ```grunt build``` should act as a single facade to the build process itself so if the task needs to be run to set up either the local or remote environment it should be added to the ```tasks/register/build.js``` array of tasks; if it would be a separately executed command in order to perform other ad-hoc actions you can create a new task in ```tasks/register``` to call it
