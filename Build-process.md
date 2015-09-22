@@ -1,6 +1,6 @@
 # About Grunt
 There are often a number of items in a project that need to get converted from one form to another. This includes things like:
-* Compiling SASS to CSS
+* Compiling Sass to CSS
 * Compiling TypeScript to Javascript
 * Converting Markdown to HTML
 * Minimizing images
