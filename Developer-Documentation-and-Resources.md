@@ -138,5 +138,17 @@ When you run `cap [stage] deploy` the following Rake tasks are run in order:
   - `web:restart` - clear Varnish
 
 ### What Jenkins does
+Jenkins is a Continuous Integration (CI) server written in Java. There is typically a job per environment that handles building and deploying the project to that environment. In order to do that it listens to web-hooks generated from post-receive hooks on the repository and then triggers the appropriate job based on the branch. When it receives the web-hook Jenkins generally executes the following in order:
+
+1. Pull changes in the branch to the workspace
+2. Run `npm install`
+3. Run `bundle install` using `rbenv` -- typically using Ruby 1.9.3-p484
+4. Run `grunt build`
+
+If a success message is received as the output of `grunt build` it then runs:
+1. `bundle exec cap [stage] deploy`
+2. Optionally tags and pushes the tag to the remote -- generally only done on the production branch
+
+The results are then pushed to HipChat.
 
 ## Helpful resources
