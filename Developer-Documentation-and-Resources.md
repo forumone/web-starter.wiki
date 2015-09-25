@@ -65,14 +65,77 @@ The file structure is divided up into various folders used by different tools. T
         - `puppet/manifests/hieradata/hosts` -- Hiera configuration for supported hosts
         - `puppet/manifests/hieradata/platforms` -- Hiera configuration for supported platforms
         - `puppet/manifests/hieradata/sites` -- Hiera configuration for project
+  - `tasks` -- where the Grunt tasks are located
+    - `tasks/config` -- configuration for Grunt tasks
+    - `tasks/register` -- Grunt tasks consisting of sequences of other tasks
 
 ## Process sequences/workflows and summaries
 
 ### Building the local development environment
+When `vagrant up` is run it generally executes the following:
+
+1. Launch VM
+  - Map ports
+  - Sync folders
+2. Run `puppet/shell/pre-provision.sh`
+  - Run `puppet/shell/custom/pre-provision.sh` if it exists
+3. Run `puppet/shell/librarian-puppet-install.sh`
+  - Install `makecache`
+  - Install `git`
+  - Install `ruby-devel`
+  - Install `sqlite`
+  - Install `sqlite-devel`
+  - Install `bundler`
+  - Use `bundler` to install gems from `puppet/shell/Gemfile`
+  - Run `librarian-puppet`
+4. Run Puppet provisioner
+5. Run `puppet/shell/post-provision.sh`
+  - Use `bundler` to install gems if there is a `Gemfile` file
+  - Use NPM to install Node.js packages if there is a `package.json` file
+  - Use `bower` to install packages if there is a `bower.json` file
+  - Run `puppet/shell/custom/post-provision.sh` if it exists
 
 ### Building the project
+The Grunt tasks are contained in the `tasks` directories. When `grunt` is run it generally executes the following Grunt tasks in order:
+
+1. `build`
+  1. `buildStyles`
+    1. `compass` -- executes Compass compilation
+  2. `buildPatternlab`
+    1. `copy:patternlabStyleguide` -- copies Patternlab style guide into place
+    2. `shell:patternlab` -- runs Patternlab compilation
+2. `simple-watch`
+  - `watch:compass` -- watches SCSS files and then runs `compass` task
+  - `patternlab` -- watches Patternlab source files and then runs `shell:patternlab` task
 
 ### Deploying the project
+When you run `cap [stage] deploy` the following Rake tasks are run in order:
+
+1. `deploy` - beginning
+  - `web:load_platform` - load appropriate platform file
+  - `deploy:ensure_stage`
+  - `deploy:set_shared_assets`
+2. `deploy:starting` - start a deployment, make sure everything is ready
+  - `deploy:check` - check pre-requisites on server
+3. `deploy:started` - started hook (for custom tasks)
+  - `web:add_build` - run build tasks if not ignoring rsync staging
+4. `deploy:updating` - update server(s) with a new release
+  - `deploy:symlink:shared` - create symlinks for shared folders
+  - `deploy:bundle` - run bundler
+5. `deploy:updated` - updated hook
+  - `deploy:migrate` - run associated migration tasks
+  - `deploy:compile_assets` - run associated asset compilation tasks
+  - `deploy:normalize_assets` - run associated asset normalization tasks
+6. `deploy:publishing` - publish the new release
+  - `deploy:symlink:release` - symlink release into place
+  - `deploy:symlink:web` - symlink web root
+  - `deploy:symlink:settings` - symlink settings files
+7. `deploy:published` - published hook
+8. `deploy:finishing` - finish the deployment, clean up everything
+  - `deploy:cleanup` - remove old releases
+9. `deploy:finished` - finished hook
+  - `deploy:log_revision` - log revisions
+  - `web:restart` - clear Varnish
 
 ### What Jenkins does
 
