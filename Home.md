@@ -1,6 +1,6 @@
 ## Web Starter Kit
 
-> Starting place for developing Drupal, Wordpress and other web applications.
+> Starting place for developing Drupal, WordPress and other web applications.
 
 For the most thorough usage and customization documentation have a look at the project's [documentation website](http://forumone.github.io/web-starter/).
 
@@ -12,7 +12,7 @@ Web starter is designed to be installed and updated with the [Yeoman generator](
 
 ## Basic Architecture
 
-Web-starter is a combined stack of Vagrant, puppet, grunt, and capistrano, designed as a development and deployment solution for Drupal and Wordpress sites.
+Web-starter is a combined stack of Vagrant, puppet, grunt, and capistrano, designed as a development and deployment solution for Drupal and WordPress sites.
 
 ### Capistrano
 
