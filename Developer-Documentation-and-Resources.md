@@ -137,6 +137,21 @@ When you run `cap [stage] deploy` the following Rake tasks are run in order:
   - `deploy:log_revision` - log revisions
   - `web:restart` - clear Varnish
 
+### Updating web-starter
+**Do not update via yeoman** - this doesn't work since it is a linked module
+
+1. In your generator-web-starter repo directory:
+  1. `git pull`
+  2. `npm link`
+  3. `npm update`
+2. In your project directory:
+  1. `yo generator-web-starter`
+  2. Review file diffs, and check in
+    - **Make sure you copy over any file customizations**
+    - *PHPStorm's version control tool helps identify and copy these customizations*
+  3. `vagrant provision` or `vagrant up --provision`
+
+
 ### What Jenkins does
 Jenkins is a Continuous Integration (CI) server written in Java. There is typically a job per environment that handles building and deploying the project to that environment. In order to do that it listens to web-hooks generated from post-receive hooks on the repository and then triggers the appropriate job based on the branch. When it receives the web-hook Jenkins generally executes the following in order:
 
