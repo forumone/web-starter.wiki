@@ -42,3 +42,15 @@ You can access the current Pattern Lab build at /pattern-lab . This is where we 
 ## The Site
 
 Custom modules are almost always also Featurized with the components upon which they depend, so they all live in sites/all/modules/custom . We basically have one Feature per content type, plus extras for special areas of functionality. When you add new modules, please enable them with hook_update_N implementations in the most relevant module.
+
+## File paths
+- Use sites/default/files
+
+### Temp files
+- Use /tmp
+
+### Private files
+If you need to use private files, add private to the linked_dirs array in deploy.rb:
+- set :linked_dirs, %w[public/sites/default/files private]
+-- This will create a private directory /shared/private, which gets symlinked to /current/private.
+- Use ../private for your path
