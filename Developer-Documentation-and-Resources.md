@@ -138,7 +138,7 @@ When you run `cap [stage] deploy` the following Rake tasks are run in order:
   - `web:restart` - clear Varnish
 
 ### Updating web-starter
-**Do not update via yeoman** - this doesn't work since it is a linked module
+**Do not update the generator via yeoman's "update your generator" option** - this doesn't work since it is a linked module
 
 1. In your generator-web-starter repo directory:
   1. `git pull`
