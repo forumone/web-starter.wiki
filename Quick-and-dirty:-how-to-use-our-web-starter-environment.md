@@ -43,7 +43,7 @@ You can access the current Pattern Lab build at /pattern-lab . This is where we 
 
 Custom modules are almost always also Featurized with the components upon which they depend, so they all live in sites/all/modules/custom . We basically have one Feature per content type, plus extras for special areas of functionality. When you add new modules, please enable them with hook_update_N implementations in the most relevant module.
 
-## File paths
+## File paths (for F1 hosting)
 - Use sites/default/files
 
 ### Temp files
