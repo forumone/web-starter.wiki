@@ -8,8 +8,8 @@
 5. Usually you will see a warning on a file permission issue that most likely is coming from your host machine
 6. Make sure that permissions on your guest vm .ssh folder are correct
 
-> chmod g-w /home/your_user
+> chmod g-w /home/vagrant
 
-> chmod 700 /home/your_user/.ssh
+> chmod 700 /home/vagrant/.ssh
 
-> chmod 600 /home/your_user/.ssh/authorized_keys
+> chmod 600 /home/vagrant/.ssh/authorized_keys
