@@ -9,5 +9,7 @@
 6. Make sure that permissions on your guest vm .ssh folder are correct
 
 > chmod g-w /home/your_user
+
 > chmod 700 /home/your_user/.ssh
+
 > chmod 600 /home/your_user/.ssh/authorized_keys
