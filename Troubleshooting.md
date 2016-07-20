@@ -1,5 +1,6 @@
 # SSH AUTH Issues: such as
 "default: Warning: Authentication failure. Retrying"
+
 1. Manually SSH into your machine
 2. Use vagrant ssh-config to get the login details and use them
 3. Typically the ssh setup is ssh 127.0.0.1 -p2222 -lvagrant 
