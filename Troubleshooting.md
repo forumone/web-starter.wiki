@@ -9,3 +9,5 @@
 6. Make sure that permissions on your guest vm .ssh folder are correct
 
 > chmod g-w /home/vagrant && chmod 700 /home/vagrant/.ssh && chmod 600 /home/vagrant/.ssh/authorized_keys
+
+If you’re running into this issue in Vagrant 1.8.5, you can apply this patch: https://github.com/mitchellh/vagrant/issues/7610
